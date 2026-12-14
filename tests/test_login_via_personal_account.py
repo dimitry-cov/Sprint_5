@@ -1,0 +1,25 @@
+import time
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from locators import Locators
+
+def test_login_via_personal_account(driver, user_data):
+    email = user_data["email"]
+    password = user_data["password"]
+    name = user_data["name"]
+    WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.PERSONAL_ACCOUNT_BUTTON)).click()
+    register_link = WebDriverWait(driver, 15).until(EC.presence_of_element_located(Locators.REGISTER_LINK))
+    driver.execute_script("arguments[0].click();", register_link)
+    WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.NAME_INPUT)).send_keys(name)
+    driver.find_element(*Locators.EMAIL_INPUT).send_keys(email)
+    driver.find_element(*Locators.PASSWORD_INPUT).send_keys(password)
+    driver.find_element(*Locators.REGISTER_BUTTON).click()
+    WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.PERSONAL_ACCOUNT_BUTTON))
+    driver.delete_all_cookies()
+    driver.get("https://stellarburgers.education-services.ru/")
+    time.sleep(2)
+    WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.PERSONAL_ACCOUNT_BUTTON)).click()
+    WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.EMAIL_INPUT)).send_keys(email)
+    driver.find_element(*Locators.PASSWORD_INPUT).send_keys(password)
+    driver.find_element(*Locators.LOGIN_BUTTON).click()
+    WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.PERSONAL_ACCOUNT_BUTTON))
