@@ -1,4 +1,3 @@
-import time
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from locators import Locators
@@ -14,15 +13,11 @@ def test_personal_account(driver, user_data):
     driver.find_element(*Locators.EMAIL_INPUT).send_keys(email)
     driver.find_element(*Locators.PASSWORD_INPUT).send_keys(password)
     driver.find_element(*Locators.REGISTER_BUTTON).click()
-    time.sleep(2)
-    try:
-        WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.EMAIL_INPUT)).send_keys(email)
-        driver.find_element(*Locators.PASSWORD_INPUT).send_keys(password)
-        driver.find_element(*Locators.LOGIN_BUTTON).click()
-        time.sleep(2)
-    except:
-        pass
-        WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.PERSONAL_ACCOUNT_BUTTON)).click()
-        time.sleep(2)
-        WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.LOGOUT_BUTTON)) #Кнопка Выход есть только в личном кабинете, поэтому ориентир на нее
-        assert "/account" in driver.current_url
+    WebDriverWait(driver, 15).until(EC.presence_of_element_located(Locators.LOGIN_BUTTON))
+    WebDriverWait(driver, 20).until(EC.visibility_of_element_located(Locators.EMAIL_INPUT)).send_keys(email)
+    driver.find_element(*Locators.PASSWORD_INPUT).send_keys(password)
+    button = WebDriverWait(driver, 15).until(EC.presence_of_element_located(Locators.LOGIN_BUTTON))
+    driver.execute_script("arguments[0].click();", button)
+    WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.PERSONAL_ACCOUNT_BUTTON)).click()
+    WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.LOGOUT_BUTTON)) #Кнопка Выход есть только в личном кабинете, поэтому ориентир на нее
+    assert driver.find_element(*Locators.LOGOUT_BUTTON).is_displayed()

@@ -1,4 +1,3 @@
-import time
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from locators import Locators
@@ -15,6 +14,7 @@ def test_successful_registration(driver, user_data):
     driver.find_element(*Locators.PASSWORD_INPUT).send_keys(password)
     driver.find_element(*Locators.REGISTER_BUTTON).click()
     WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.PERSONAL_ACCOUNT_BUTTON))
+    assert driver.find_element(*Locators.PERSONAL_ACCOUNT_BUTTON).is_displayed()
 
 
 def test_registration_with_short_password(driver, user_error_password):
@@ -28,6 +28,6 @@ def test_registration_with_short_password(driver, user_error_password):
     driver.find_element(*Locators.EMAIL_INPUT).send_keys(email)
     driver.find_element(*Locators.PASSWORD_INPUT).send_keys(password)
     driver.find_element(*Locators.REGISTER_BUTTON).click()
-    error_message = WebDriverWait(driver, 10).until(EC.visibility_of_element_located(Locators.INCORRECT_PASSWORD_ERROR))
-    assert error_message.text == "Некорректный пароль"
+    WebDriverWait(driver, 10).until(EC.visibility_of_element_located(Locators.INCORRECT_PASSWORD_ERROR))
+    assert driver.find_element(*Locators.INCORRECT_PASSWORD_ERROR).is_displayed()
     

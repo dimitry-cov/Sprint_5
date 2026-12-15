@@ -41,7 +41,7 @@ class Locators:
     LOGIN_LINK_ON_RECOVERY = (By.XPATH, "//a[@href='/login']")
 
     #Кнопка "Конструктор" в шапке главной страницы
-    CONSTRUCTOR_BUTTON = (By.XPATH, "//a[@href='/' and contains(text(), 'Конструктор')]")
+    CONSTRUCTOR_BUTTON = (By.CSS_SELECTOR, "a[href='/']")
 
     #Логотип Stellar Burgers в шапке главной страницы
     LOGO = (By.CSS_SELECTOR, ".AppHeader_header__logo__2D0X2 a")

@@ -3,13 +3,12 @@ import random
 from selenium import webdriver
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from locators import Locators
-from helpers import generate_password, generate_email, NAME
+from constants import BASE_URL
 
 @pytest.fixture
 def driver():
     driver = webdriver.Chrome()
-    driver.get("https://stellarburgers.education-services.ru/")
+    driver.get(BASE_URL)
     yield driver
     driver.quit() 
     
