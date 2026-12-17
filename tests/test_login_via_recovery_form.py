@@ -2,8 +2,10 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from locators import Locators
 from constants import BASE_URL
+from helpers import get_user_data
 
-def test_login_via_recovery_form(driver, user_data):
+def test_login_via_recovery_form(driver):
+    user_data = get_user_data()
     email = user_data["email"]
     password = user_data["password"]
     name = user_data["name"]
@@ -28,6 +30,5 @@ def test_login_via_recovery_form(driver, user_data):
     WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.EMAIL_INPUT)).send_keys(email)
     driver.find_element(*Locators.PASSWORD_INPUT).send_keys(password)
     driver.find_element(*Locators.LOGIN_BUTTON).click()
-    WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.PERSONAL_ACCOUNT_BUTTON))
-    assert driver.find_element(*Locators.PERSONAL_ACCOUNT_BUTTON).is_displayed()
+    assert WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.PERSONAL_ACCOUNT_BUTTON)).is_displayed()
     

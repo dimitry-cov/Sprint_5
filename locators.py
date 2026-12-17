@@ -47,12 +47,7 @@ class Locators:
     LOGO = (By.CSS_SELECTOR, ".AppHeader_header__logo__2D0X2 a")
 
     #Табы разделов конструктора
-    BUNS_TAB = (By.XPATH, "//span[text()='Булки']")
-    SAUCES_TAB = (By.XPATH, "//span[text()='Соусы']")
-    FILLINGS_TAB = (By.XPATH, "//span[text()='Начинки']")
-
-    #Заголовки разделов (для проверки, что он открылся)
-    BUNS_HEADER = (By.XPATH, "//h2[text()='Булки']")
-    SAUCES_HEADER = (By.XPATH, "//h2[text()='Соусы']")
-    FILLINGS_HEADER = (By.XPATH, "//h2[text()='Начинки']")
+    BUNS_TAB = (By.XPATH, "//span[text()='Булки']/parent::div")
+    SAUCES_TAB = (By.XPATH, "//span[text()='Соусы']/parent::div")
+    FILLINGS_TAB = (By.XPATH, "//span[text()='Начинки']/parent::div")
     

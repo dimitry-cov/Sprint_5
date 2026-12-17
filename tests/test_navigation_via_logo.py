@@ -2,8 +2,10 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from locators import Locators
 from constants import BASE_URL
+from helpers import get_user_data
 
-def test_navigation_via_logo(driver, user_data):
+def test_navigation_via_logo(driver):
+    user_data = get_user_data()
     email = user_data["email"]
     password = user_data["password"]
     name = user_data["name"]
@@ -22,6 +24,5 @@ def test_navigation_via_logo(driver, user_data):
     WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.PERSONAL_ACCOUNT_BUTTON)).click()
     WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.LOGOUT_BUTTON)) 
     WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.LOGO)).click()
-    WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.BUNS_TAB)) #Таб Булки есть только на главной, ориентир на него
-    assert driver.current_url == BASE_URL
-    assert driver.find_element(*Locators.BUNS_TAB).is_displayed()
+    assert WebDriverWait(driver, 15).until(EC.url_to_be(BASE_URL))
+    assert WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.BUNS_TAB)).is_displayed()

@@ -1,8 +1,10 @@
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from locators import Locators
+from helpers import get_user_data
 
-def test_personal_account(driver, user_data):
+def test_personal_account(driver):
+    user_data = get_user_data()
     email = user_data["email"]
     password = user_data["password"]
     name = user_data["name"]
@@ -19,5 +21,5 @@ def test_personal_account(driver, user_data):
     button = WebDriverWait(driver, 15).until(EC.presence_of_element_located(Locators.LOGIN_BUTTON))
     driver.execute_script("arguments[0].click();", button)
     WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.PERSONAL_ACCOUNT_BUTTON)).click()
-    WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.LOGOUT_BUTTON)) #Кнопка Выход есть только в личном кабинете, поэтому ориентир на нее
-    assert driver.find_element(*Locators.LOGOUT_BUTTON).is_displayed()
+    assert WebDriverWait(driver, 15).until(EC.visibility_of_element_located(Locators.LOGOUT_BUTTON)).is_displayed() #Кнопка Выход есть только в личном кабинете, поэтому ориентир на нее
+
